@@ -25,8 +25,31 @@ En estos casos, debemos de asegurarnos de tenerlos en nuestra gramática y despu
 ## Scanner
 El scanner es el primer paso del análisis léxico y usualmente esta conformado por una maquina finita de estados. Tiene codificado en su interior información sobre las posibles secuencias de caracteres que pueden estar contenidas en cualquiera de las fichas que maneja (las instancias individuales de estas secuencias de caracteres se conocen como lexemas). Por ejemplo, un token entero puede contener cualquier secuencia de caracteres numéricos.
 
+Imaginemos que tenemos la siguiente expresión en C:
+
+`valor_neto_futuro = (activos - pasivos);`
+
+La tabla de tokens quedaría así:
+
+| Lexema            | Categoría del Token             |
+|-------------------|---------------------------------|
+| valor_neto_futuro | IDENTIFICADOR valor_neto_futuro |
+| =                 | IGUAL                           |
+| (                 | PARENTESIS ABIERTO              |
+| activos           | IDENTIFICADOR activos           |
+| -                 | MENOS                           |
+| pasivos           | IDENTIFICADOR pasivos           |
+| )                 | PARENTESIS CERRADO              |
+| ;                 | PUNTOYCOMA                      |
+
+Como se puede ver, se quitan los espacios en blanco y los caracteres especiales no tienen un valor especifico.
+
 ## Evaluador
-Un lexema es sólo una cadena de caracteres que se sabe que son de cierto tipo (por ejemplo, una cadena literal, una secuencia de letras). Para construir un token, el analizador léxico necesita una segunda etapa, el evaluador, que recorre los caracteres del lexema para producir un valor. El tipo de lexema combinado con su valor es lo que constituye apropiadamente un token, que puede ser dado a un analizador. Algunos tokens como paréntesis no tienen valores, por lo que la función de evaluador para estos no puede devolver nada: solo se necesita el tipo. Del mismo modo, a veces los evaluadores pueden suprimir un lexema por completo, ocultándolo del analizador, que es útil para espacios en blanco y comentarios. Los evaluadores de identificadores suelen ser sencillos (representando literalmente el identificador), pero pueden incluir un poco de rozamiento. Los evaluadores de literales enteros pueden pasar la cadena (retrasando la evaluación a la fase de análisis semántico), o pueden realizar la evaluación ellos mismos, que pueden estar involucrados para diferentes bases o números de coma flotante.
+Un lexema es sólo una cadena de caracteres que se sabe que son de cierto tipo (por ejemplo, una cadena literal, una secuencia de letras). Para construir un token, el analizador léxico necesita una segunda etapa, el evaluador, que recorre los caracteres del lexema para producir un valor. El tipo de lexema combinado con su valor es lo que constituye apropiadamente un token, que puede ser dado a un analizador. 
+
+Algunos tokens como paréntesis no tienen valores, por lo que la función de evaluador para estos no puede devolver nada: solo se necesita el tipo. Del mismo modo, a veces los evaluadores pueden suprimir un lexema por completo, ocultándolo del analizador, que es útil para espacios en blanco y comentarios. Los evaluadores de identificadores suelen ser sencillos (representando literalmente el identificador), pero pueden incluir un poco de rozamiento. 
+
+Los evaluadores de literales enteros pueden pasar la cadena (retrasando la evaluación a la fase de análisis semántico), o pueden realizar la evaluación ellos mismos, que pueden estar involucrados para diferentes bases o números de coma flotante.
 
 ### Más Información: 
-* [Wikipedia: Lexic Analizers](https://en.wikipedia.org/wiki/Lexical_analysis)
+* [Wikipedia: Lexical Analizers](https://en.wikipedia.org/wiki/Lexical_analysis)
