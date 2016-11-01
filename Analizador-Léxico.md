@@ -1,3 +1,5 @@
+![Lexical_Analyzer](http://quex.sourceforge.net/doc/html/_images/lexical-analysis-process-text-to-path.svg)
+
 Un **analizador léxico** o **lexicográfico** su principal objetivo es convertir una cadena caracteres en una tabla de tokens. Normalmente a los programas que realizan ese tipo de acciones se les conoce como **tokenizadores** o **scanners**
 
 ## ¿Qué es un Token y Tokenización?
